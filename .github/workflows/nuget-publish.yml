@@ -43,11 +43,17 @@ jobs:
         shell: bash
         run: |
           VERSION="${GITHUB_REF#refs/tags/v}"
-          dotnet pack SegurancaSocial.PSi.Client/SegurancaSocial.PSi.Client.csproj \
-            --configuration Release \
-            --no-build \
-            -p:PackageVersion="${VERSION}" \
-            --output ./nupkg
+          for project in \
+            SegurancaSocial.PSi.Client/SegurancaSocial.PSi.Client.csproj \
+            ProcessamentoSalarial.AT/ProcessamentoSalarial.AT.csproj \
+            ProcessamentoSalarial.Banca/ProcessamentoSalarial.Banca.csproj
+          do
+            dotnet pack "$project" \
+              --configuration Release \
+              --no-build \
+              -p:PackageVersion="${VERSION}" \
+              --output ./nupkg
+          done
           ls -l ./nupkg
 
       - name: Publicar no NuGet.org
