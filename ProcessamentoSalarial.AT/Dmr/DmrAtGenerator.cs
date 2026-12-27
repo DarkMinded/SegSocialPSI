@@ -1,7 +1,6 @@
 using System.Globalization;
-using System.Text;
-using System.Xml;
 using System.Xml.Linq;
+using ProcessamentoSalarial.Internal;
 
 namespace ProcessamentoSalarial.AT.Dmr;
 
@@ -80,24 +79,9 @@ public static class DmrAtGenerator
                     new XElement(Namespace + "TotalContribuicoesObrigatorias", FormatarValor(cabecalho.TotalContribuicoesObrigatorias))),
                 new XElement(Namespace + "Beneficiarios", beneficiariosXml)));
 
-        return Serializar(documento);
+        return XmlDocumentSerializer.Serializar(documento);
     }
 
     private static string FormatarValor(decimal valor)
         => valor.ToString("F2", CultureInfo.InvariantCulture);
-
-    private static string Serializar(XDocument documento)
-    {
-        using var stream = new MemoryStream();
-        var settings = new XmlWriterSettings
-        {
-            Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
-            Indent = true
-        };
-
-        using (var writer = XmlWriter.Create(stream, settings))
-            documento.Save(writer);
-
-        return Encoding.UTF8.GetString(stream.ToArray());
-    }
 }

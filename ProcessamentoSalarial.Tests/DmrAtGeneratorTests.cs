@@ -33,6 +33,7 @@ public sealed class DmrAtGeneratorTests
         var raiz = documento.Root!;
 
         Assert.StartsWith("<?xml", xml, StringComparison.Ordinal);
+        Assert.Contains("\n  <Cabecalho>", xml.Replace("\r\n", "\n", StringComparison.Ordinal));
         Assert.Equal(Ns + "DeclaracaoMensalRemuneracoes", raiz.Name);
 
         var cabecalho = raiz.Element(Ns + "Cabecalho")!;

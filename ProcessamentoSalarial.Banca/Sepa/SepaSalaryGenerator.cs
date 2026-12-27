@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Numerics;
 using System.Text;
-using System.Xml;
 using System.Xml.Linq;
+using ProcessamentoSalarial.Internal;
 
 namespace ProcessamentoSalarial.Banca.Sepa;
 
@@ -55,7 +55,7 @@ public static class SepaSalaryGenerator
         }
 
         var documento = CriarDocumento(lote, ibanEmpresa, transferencias, ibansTrabalhadores, somaTotal);
-        return Serializar(documento);
+        return XmlDocumentSerializer.Serializar(documento);
     }
 
     /// <summary>Remove acentos e caracteres não suportados por alguns portais bancários portugueses.</summary>
@@ -80,7 +80,8 @@ public static class SepaSalaryGenerator
         }
 
         var resultado = construtor.ToString().Normalize(NormalizationForm.FormC).Trim();
-        return resultado.Length > maxLength ? resultado[..maxLength] : resultado;
+        var limite = Math.Min(resultado.Length, maxLength);
+        return resultado[..limite];
     }
 
     /// <summary>Remove espaços e normaliza o IBAN para maiúsculas.</summary>
@@ -105,7 +106,7 @@ public static class SepaSalaryGenerator
             return false;
 
         var rearranjado = iban[4..] + iban[..4];
-        var construtor = new StringBuilder(rearranjado.Length + 10);
+        var construtor = new StringBuilder();
 
         foreach (char c in rearranjado)
         {
@@ -195,19 +196,4 @@ public static class SepaSalaryGenerator
 
     private static bool EhCaracterPermitido(char c)
         => char.IsAsciiLetterOrDigit(c) || PontuacaoPermitida.Contains(c, StringComparison.Ordinal);
-
-    private static string Serializar(XDocument documento)
-    {
-        using var stream = new MemoryStream();
-        var settings = new XmlWriterSettings
-        {
-            Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
-            Indent = true
-        };
-
-        using (var writer = XmlWriter.Create(stream, settings))
-            documento.Save(writer);
-
-        return Encoding.UTF8.GetString(stream.ToArray());
-    }
 }

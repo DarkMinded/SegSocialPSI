@@ -16,6 +16,7 @@ public sealed class SepaSalaryGeneratorTests
         var xml = SepaSalaryGenerator.GerarXmlPain001(lote);
 
         Assert.StartsWith("<?xml", xml, StringComparison.Ordinal);
+        Assert.Contains("\n  <CstmrCdtTrfInitn>", xml.Replace("\r\n", "\n", StringComparison.Ordinal));
         var documento = XDocument.Parse(xml);
         var raiz = documento.Root!;
         Assert.Equal(Ns + "Document", raiz.Name);
@@ -191,6 +192,7 @@ public sealed class SepaSalaryGeneratorTests
     {
         Assert.Equal("abcde", SepaSalaryGenerator.SanitizarTexto("abcdefghij", 5));
         Assert.Equal("abcde", SepaSalaryGenerator.SanitizarTexto("abcde", 5));
+        Assert.Equal(string.Empty, SepaSalaryGenerator.SanitizarTexto("abc", 0));
     }
 
     [Fact]
@@ -226,6 +228,8 @@ public sealed class SepaSalaryGeneratorTests
     [InlineData("pt50000201231234567890154")]
     [InlineData("DE89370400440532013000")]
     [InlineData("PT21 0035 0651 0000 0000 0000 1")]
+    [InlineData("NO2812345678901")]                    // 15 caracteres (limite inferior)
+    [InlineData("AB14111111111111111111111111111111")] // 34 caracteres (limite superior)
     public void IsIbanValido_IbanValido_DevolveTrue(string iban)
     {
         Assert.True(SepaSalaryGenerator.IsIbanValido(iban));
@@ -238,6 +242,8 @@ public sealed class SepaSalaryGeneratorTests
     [InlineData("PT50")]
     [InlineData("PT50000201231234567890155")]
     [InlineData("PT50 0002 0123 1234 5678 9015 #")]
+    [InlineData("AB251111111111")]                       // 14 caracteres, módulo 97 válido
+    [InlineData("AB471111111111111111111111111111111")] // 35 caracteres, módulo 97 válido
     public void IsIbanValido_IbanInvalido_DevolveFalse(string? iban)
     {
         Assert.False(SepaSalaryGenerator.IsIbanValido(iban!));
