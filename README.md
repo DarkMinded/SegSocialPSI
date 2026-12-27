@@ -338,9 +338,9 @@ Cada pacote gera `.nupkg` e `.snupkg` (símbolos de depuração) e inclui este R
 O workflow [`.github/workflows/nuget-publish.yml`](.github/workflows/nuget-publish.yml):
 
 1. restaura, compila em `Release` e corre os testes em `push`/`pull_request` para `main`;
-2. quando é criada uma tag `v*` (por exemplo `v1.0.0`), empacota os três projetos com essa versão e publica `.nupkg` + `.snupkg` no NuGet.org.
+2. quando é criada uma tag `v*` (por exemplo `v1.0.0`), empacota os três projetos com essa versão e publica `.nupkg` + `.snupkg` no NuGet.org usando Trusted Publishing (OIDC), sem API key de longa duração.
 
-Configure o segredo `NUGET_API_KEY` no repositório GitHub. Os pacotes só são publicados a partir de tags; commits em `main` apenas validam a solução.
+Configure no nuget.org uma política **Trusted Publishing** para o repositório GitHub `DarkMinded/SegSocialPSI` e o workflow `nuget-publish.yml`, com âmbito para os três pacotes. Defina também o segredo `NUGET_USER` no GitHub com o nome de perfil nuget.org. Os pacotes só são publicados a partir de tags; commits em `main` apenas validam a solução.
 
 ## Estrutura
 
