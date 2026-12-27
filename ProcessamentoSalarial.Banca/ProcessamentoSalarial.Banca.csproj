@@ -12,6 +12,10 @@
     <Authors>ProcessamentoSalarial Contributors</Authors>
     <Description>Gerador de ficheiros bancários SEPA ISO 20022 (pain.001.001.03) para pagamento de salários em Portugal.</Description>
     <PackageTags>portugal;payroll;sepa;iso20022;pain001;salarios</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/DarkMinded/SegSocialPSI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/DarkMinded/SegSocialPSI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>

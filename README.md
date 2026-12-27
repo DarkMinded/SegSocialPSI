@@ -364,6 +364,10 @@ ProcessamentoSalarial.Tests/
 .github/workflows/nuget-publish.yml
 ```
 
+## Licença
+
+Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
+
 ## Limitações conhecidas
 
 - O contrato SOAP (`registarVinculoTrabalhador`, payload e resposta) foi modelado a partir do blueprint; confirme os nomes dos elementos, o namespace e as ações SOAP contra o WSDL oficial no ambiente de Qualidade antes de Produção.
