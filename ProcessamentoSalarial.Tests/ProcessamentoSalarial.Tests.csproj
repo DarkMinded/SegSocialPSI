@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ProcessamentoSalarial.AT\ProcessamentoSalarial.AT.csproj" />
+    <ProjectReference Include="..\ProcessamentoSalarial.Banca\ProcessamentoSalarial.Banca.csproj" />
   </ItemGroup>
 
 </Project>
