@@ -52,7 +52,7 @@ public sealed class RemuneracoesClient : IRemuneracoesClient
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (_options.ValidarRegrasLegalmenteLocalmente)
+        if (_options.ValidarRegrasLegaisLocalmente)
         {
             try
             {

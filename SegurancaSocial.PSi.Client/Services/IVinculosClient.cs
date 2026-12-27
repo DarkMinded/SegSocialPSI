@@ -54,7 +54,7 @@ public sealed class VinculosClient : IVinculosClient
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (_options.ValidarRegrasLegalmenteLocalmente)
+        if (_options.ValidarRegrasLegaisLocalmente)
             PSiLegalValidator.ValidarVinculo(request);
 
         var soapRequest = MapToSoapPayload(request);

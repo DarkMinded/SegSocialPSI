@@ -146,7 +146,7 @@ public sealed class ObrigacoesClient : IObrigacoesClient
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (_options.ValidarRegrasLegalmenteLocalmente)
+        if (_options.ValidarRegrasLegaisLocalmente)
             PSiLegalValidator.ValidarFicheiroUpload(request);
 
         using var client = _httpClientFactory.CreateClient(PSiHttpClientNames.Rest);

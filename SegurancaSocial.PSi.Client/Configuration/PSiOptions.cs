@@ -30,7 +30,7 @@ public sealed class PSiOptions
     public bool UsarBearerToken { get; set; }
 
     /// <summary>Indica se as regras legais e os limites técnicos são validados localmente antes de chamar a PSi.</summary>
-    public bool ValidarRegrasLegalmenteLocalmente { get; set; } = true;
+    public bool ValidarRegrasLegaisLocalmente { get; set; } = true;
 
     internal string BaseUrlRest => Ambiente == PSiAmbiente.Producao
         ? "https://app.seg-social.pt/psi/api/"

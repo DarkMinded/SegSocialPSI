@@ -93,7 +93,7 @@ public class ConfigurationTests
 
         Assert.Equal(TestOptions.NissEmpregador, options.NissEntidadeEmpregadora);
         Assert.Equal(PSiAmbiente.Qualidade, options.Ambiente);
-        Assert.True(options.ValidarRegrasLegalmenteLocalmente);
+        Assert.True(options.ValidarRegrasLegaisLocalmente);
     }
 
     [Fact]

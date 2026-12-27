@@ -102,7 +102,7 @@ internal static class TestOptions
         NissEntidadeEmpregadora = nissEmpregador,
         PasswordOuToken = passwordOuToken,
         UsarBearerToken = usarBearerToken,
-        ValidarRegrasLegalmenteLocalmente = validarRegrasLocalmente
+        ValidarRegrasLegaisLocalmente = validarRegrasLocalmente
     };
 
     public static IOptions<PSiOptions> Options(
