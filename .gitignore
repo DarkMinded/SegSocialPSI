@@ -1,0 +1,18 @@
+# Build results
+bin/
+obj/
+artifacts/
+TestResults/
+nupkg/
+
+# IDE / user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# OS files
+.DS_Store
+Thumbs.db
