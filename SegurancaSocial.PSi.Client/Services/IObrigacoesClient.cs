@@ -77,24 +77,9 @@ public sealed class ObrigacoesClient : IObrigacoesClient
 
         var numPagina = Math.Max(1, filtro.NumPagina);
         var tamPagina = Math.Clamp(filtro.TamPagina, 1, TamanhoMaximoPagina);
-        var query = new List<string>
-        {
-            $"niss-empregador={Uri.EscapeDataString(_options.NissEntidadeEmpregadora)}",
-            $"num-pagina={numPagina.ToString(CultureInfo.InvariantCulture)}",
-            $"tam-pagina={tamPagina.ToString(CultureInfo.InvariantCulture)}"
-        };
-
-        if (!string.IsNullOrWhiteSpace(filtro.EstadoPedido))
-            query.Add($"estado={Uri.EscapeDataString(filtro.EstadoPedido.Trim())}");
-
-        if (filtro.DataInicio.HasValue)
-            query.Add($"data-inicio={filtro.DataInicio.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
-
-        if (filtro.DataFim.HasValue)
-            query.Add($"data-fim={filtro.DataFim.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
+        var url = ConstruirUrlConsulta(filtro, numPagina, tamPagina);
 
         using var client = _httpClientFactory.CreateClient(PSiHttpClientNames.Rest);
-        var url = $"ConsultarPedidos?{string.Join("&", query)}";
         using var response = await client.GetAsync(url, ct).ConfigureAwait(false);
 
         if (!response.IsSuccessStatusCode)
@@ -175,5 +160,26 @@ public sealed class ObrigacoesClient : IObrigacoesClient
             PSiHttpResponse.StatusCode(response),
             idDocumento,
             []);
+    }
+
+    private string ConstruirUrlConsulta(FiltroPedidosRequest filtro, int numPagina, int tamPagina)
+    {
+        var query = new List<string>
+        {
+            $"niss-empregador={Uri.EscapeDataString(_options.NissEntidadeEmpregadora)}",
+            $"num-pagina={numPagina.ToString(CultureInfo.InvariantCulture)}",
+            $"tam-pagina={tamPagina.ToString(CultureInfo.InvariantCulture)}"
+        };
+
+        if (!string.IsNullOrWhiteSpace(filtro.EstadoPedido))
+            query.Add($"estado={Uri.EscapeDataString(filtro.EstadoPedido.Trim())}");
+
+        if (filtro.DataInicio.HasValue)
+            query.Add($"data-inicio={filtro.DataInicio.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
+
+        if (filtro.DataFim.HasValue)
+            query.Add($"data-fim={filtro.DataFim.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
+
+        return $"ConsultarPedidos?{string.Join("&", query)}";
     }
 }

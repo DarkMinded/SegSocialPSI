@@ -61,6 +61,14 @@ public static partial class PSiLegalValidator
     {
         ArgumentNullException.ThrowIfNull(req);
 
+        ValidarDadosBasicosVinculo(req);
+        var hoje = DateOnly.FromDateTime(DateTime.Today);
+        ValidarDatasVinculo(req, hoje);
+        ValidarPrazoVinculo(req, hoje);
+    }
+
+    private static void ValidarDadosBasicosVinculo(RegistoVinculoRequest req)
+    {
         if (!IsNissValido(req.NissTrabalhador))
             throw new ValidationException($"O NISS '{req.NissTrabalhador}' é inválido.");
 
@@ -75,29 +83,35 @@ public static partial class PSiLegalValidator
 
         if (!Enum.IsDefined(req.TipoPrestacao))
             throw new ValidationException("O tipo de prestação de trabalho é inválido.");
+    }
 
-        var hoje = DateOnly.FromDateTime(DateTime.Today);
-
+    private static void ValidarDatasVinculo(RegistoVinculoRequest req, DateOnly hoje)
+    {
         if (req.DataNascimentoTrabalhador > hoje)
             throw new ValidationException("A data de nascimento do trabalhador não pode ser futura.");
 
         if (req.DataInicioContrato <= req.DataNascimentoTrabalhador)
             throw new ValidationException("A data de início do contrato deve ser posterior à data de nascimento do trabalhador.");
+    }
 
-        if (req.DataInicioContrato < hoje)
-        {
-            var isExcecao24Horas = req.TrabalhoPorTurnos ||
-                                    req.Modalidade == ModalidadeContrato.MuitoCurtaDuracao;
+    private static void ValidarPrazoVinculo(RegistoVinculoRequest req, DateOnly hoje)
+    {
+        if (req.DataInicioContrato >= hoje)
+            return;
 
-            var dentroDas24h = req.DataInicioContrato == hoje.AddDays(-1);
+        var isExcecao24Horas = req.TrabalhoPorTurnos ||
+                                req.Modalidade == ModalidadeContrato.MuitoCurtaDuracao;
+        var dentroDas24h = req.DataInicioContrato == hoje.AddDays(-1);
 
-            if (!(isExcecao24Horas && dentroDas24h) && string.IsNullOrWhiteSpace(req.JustificacaoForaPrazo))
-            {
-                throw new ValidationException(
-                    "Comunicação fora de prazo legal. Para datas anteriores a hoje (exceto turnos/curta duração nas últimas 24h), " +
-                    "é obrigatório fornecer 'JustificacaoForaPrazo' e submeter comprovativo posteriormente.");
-            }
-        }
+        if (isExcecao24Horas && dentroDas24h)
+            return;
+
+        if (!string.IsNullOrWhiteSpace(req.JustificacaoForaPrazo))
+            return;
+
+        throw new ValidationException(
+            "Comunicação fora de prazo legal. Para datas anteriores a hoje (exceto turnos/curta duração nas últimas 24h), " +
+            "é obrigatório fornecer 'JustificacaoForaPrazo' e submeter comprovativo posteriormente.");
     }
 
     /// <summary>
