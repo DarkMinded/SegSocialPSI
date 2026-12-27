@@ -12,6 +12,7 @@
     <Authors>SegurancaSocial.PSi Contributors</Authors>
     <Description>Wrapper .NET para a Plataforma de Serviços de Interoperabilidade (PSi) da Segurança Social Portuguesa.</Description>
     <PackageTags>seguranca-social;portugal;psi;soap;rest;hr;payroll</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -31,6 +32,10 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="SegurancaSocial.PSi.Client.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
